@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le's Cyclo · Speisekarte / Menu</title>
+<meta name="theme-color" content="#1f3a2c">
+<style>
+:root{--bg:#f7f3ec;--card:#fff;--ink:#22231f;--muted:#6d6a60;--line:#e6dfd2;--green:#1f3a2c;--green2:#2f6b45;--gold:#b8873b;--vegan:#2f7d3e;--vegan-soft:#e4f1e4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Bengali","Noto Naskh Arabic","Noto Nastaliq Urdu","PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif}
+.brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:.02em}
+/* Sprachauswahl */
+#pick{min-height:100vh;padding:max(28px,env(safe-area-inset-top)) 16px 32px;max-width:640px;margin:auto}
+#pick header{text-align:center;margin:8px 0 22px}
+#pick h1{font-size:34px;margin:0;color:var(--green)}
+#pick .sub{color:var(--muted);margin-top:6px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lang{display:flex;flex-direction:column;justify-content:center;min-height:68px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;font-size:19px;font-weight:600;line-height:1.25}
+.lang small{font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.lang:active{transform:scale(.98)}
+.lang.sug{grid-column:1/-1;border:2px solid var(--green2);background:#eef5ef}
+/* Karte */
+#menu{display:none}
+.top{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:max(10px,env(safe-area-inset-top)) 14px 0}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:720px;margin:auto}
+.toprow .brand{font-size:22px}
+.toprow button{appearance:none;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:6px;max-width:720px;margin:8px auto 0;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.tabs a.part{background:#fff;color:var(--green);font-weight:700}
+.pages{display:flex;gap:6px;max-width:720px;margin:10px auto 0}
+.pages a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;padding:7px 6px;border-radius:10px;background:rgba(255,255,255,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pages a.on{background:var(--gold);color:#fff}
+.tabs.hide{display:none}
+.lead{color:var(--muted);margin:4px 0 14px}
+.pagehead{margin:22px 0 4px;font-size:26px;color:var(--green)}
+.sight{display:flex;gap:12px;align-items:flex-start}
+.sight .ic{font-size:26px;line-height:1.1;width:34px;text-align:center;flex:0 0 auto}
+.sight .rk{color:var(--gold);font-weight:700;margin:0 4px;direction:ltr;unicode-bidi:isolate}
+.btn{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--green2);text-decoration:none;border:1px solid var(--green2);border-radius:999px;padding:4px 12px}
+.big{display:block;text-align:center;margin-top:12px;background:var(--green2);color:#fff;border:0;font-size:17px;padding:12px;border-radius:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted)}
+.stars{font-size:26px;letter-spacing:4px;color:var(--gold);text-align:center;margin:4px 0}
+.tips{margin-top:12px;display:grid;gap:8px}
+.tips div{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:9px 12px}
+.tips .e{font-size:22px}.tips .l{flex:1}.tips b{direction:ltr;unicode-bidi:isolate;color:var(--green);font-size:17px}
+.bye{text-align:center;font-family:Georgia,serif;font-size:20px;color:var(--green);margin:22px 0 4px}
+main{max-width:720px;margin:auto;padding:8px 14px 40px}
+.parthead{display:flex;align-items:center;gap:12px;margin:26px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--green)}
+.parthead img{width:34px;height:34px;opacity:.75}
+.parthead h2{margin:0;font-size:26px;color:var(--green)}
+section{scroll-margin-top:110px}
+.sechead{margin:22px 0 6px}
+.sechead .vn{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sechead h3{display:inline;margin:0;font-size:20px}
+.sechead .size{color:var(--muted);font-size:14px;margin-inline-start:6px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0}
+.row{display:flex;align-items:baseline;gap:10px}
+.name{flex:1;font-weight:650;font-size:17px}
+.no{direction:ltr;unicode-bidi:isolate;color:var(--muted);font-weight:500;margin:0 4px}
+.price{direction:ltr;unicode-bidi:isolate;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--green)}
+.prices{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:3px;font-variant-numeric:tabular-nums}
+.prices span{white-space:nowrap;direction:ltr;unicode-bidi:isolate}.prices b{color:var(--green)}
+.desc{color:var(--muted);font-size:15px;margin-top:3px}
+.tag{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--vegan);background:var(--vegan-soft);border-radius:999px;padding:2px 9px}
+.tag::before{content:"🌱 "}
+.alg{margin-top:7px;font-size:13.5px;color:#7a4b12;background:#fff8ea;border:1px solid #f0e0bd;border-radius:8px;padding:5px 9px}
+.alg b{font-weight:650}.alg .vl{font-weight:600}.alg .tp{color:#8a6a3a;font-style:italic}
+.note{margin:28px 0 0;padding:14px;border-radius:12px;background:#fff8ea;border:1px solid #ecd9b0;font-size:14.5px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+[dir=rtl] .desc,[dir=rtl] .name{text-align:right}
+[lang=ur] body,[lang=ur] .item{line-height:1.9}
+</style>
+</head>
+<body>
+
+<div id="pick">
+ <header>
+  <div class="brand" style="font-size:15px;color:var(--gold);letter-spacing:.2em">VIETNAMESE KITCHEN · POTSDAM</div>
+  <h1 class="brand">Le's Cyclo</h1>
+  <div class="sub" id="pickSub">Choose your language · 选择语言 · Elige tu idioma · Choisissez votre langue</div>
+ </header>
+ <div class="grid" id="grid"></div>
+</div>
+
+<div id="menu">
+ <div class="top">
+  <div class="toprow"><span class="brand">Le's Cyclo</span><button id="langBtn" type="button">🌐 <span id="langName"></span></button></div>
+  <nav class="pages" id="pages"></nav>
+  <nav class="tabs" id="tabs"></nav>
+ </div>
+ <main id="content"></main>
+</div>
+
+<script src="menu.js"></script>
+<script>
+(function(){
+ const cache={};
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const byCode=Object.fromEntries(LANGS.map(l=>[l.code,l]));
+
+ // Vorschlag anhand der Gerätesprache
+ function guess(){
+  for(const raw of (navigator.languages||[navigator.language||""])){
+   const l=String(raw).toLowerCase();
+   if(/^zh-(hk|mo)|^yue/.test(l)) return "yue";
+   if(l.startsWith("zh")) return "zh";
+   const c=l.split("-")[0]; if(byCode[c]) return c;
+  }
+  return null;
+ }
+
+ function renderPick(){
+  const g=guess();
+  const order=g&&g!=="de"?[byCode[g],...LANGS.filter(l=>l.code!==g)]:LANGS;
+  $("grid").innerHTML=order.map((l,i)=>`<a class="lang${i===0&&g&&g!=="de"?" sug":""}" href="#${l.code}" lang="${l.code==="yue"?"zh-HK":l.code}"${l.rtl?' dir="rtl"':""}>${esc(l.name)}<small>${esc(l.sub)}</small></a>`).join("");
+ }
+
+ function priceHTML(p){
+  if(typeof p==="string") return null;
+  return `<div class="prices">${p.map(([s,v])=>`<span>${esc(s)} <b>${esc(v)} €</b></span>`).join("")}</div>`;
+ }
+
+ function setLang(code,T){
+  const L=byCode[code];
+  document.documentElement.lang=code==="yue"?"zh-HK":code;
+  document.documentElement.dir=L.rtl?"rtl":"ltr";
+  $("langName").textContent=L.name;
+  $("pick").style.display="none"; $("menu").style.display="block";
+ }
+
+ function navHTML(code,T,page){
+  const pg=[["menu",""],["sights","/@sights"],["thanks","/@thanks"]];
+  const ic={menu:"🍜",sights:"🏰",thanks:"⭐"};
+  $("pages").innerHTML=pg.map(([k,h])=>`<a href="#${code}${h}" class="${k===page?"on":""}">${ic[k]} ${esc(T.nav[k])}</a>`).join("");
+ }
+
+ function algHTML(id,T){
+  const a=ALG[id]; if(!a) return "";
+  const A=T.al, nm=c=>A.n[c], sp=A.sep||", ";
+  if(a==="ask") return `<div class="alg">⚠️ <b>${esc(A.title)}:</b> ${esc(A.ask)}</div>`;
+  const vl=v=>!v?"":v[0]==="="?v.slice(1):v==="vegan"?T.ui.vegan:A[v];
+  const lines=a.map(x=>{
+   let t=x.fix.map(nm).join(sp);
+   if(x.top&&x.top.length) t+=(t?" · ":"")+`<span class="tp">${esc(x.top.map(nm).join(sp))} (${esc(A.top)})</span>`;
+   return (x.v?`<span class="vl"><bdi>${esc(vl(x.v))}</bdi>:</span> `:"")+(t.includes("<span")?t.replace(/^[^<]*/,m=>esc(m)):esc(t));
+  });
+  return `<div class="alg">⚠️ <b>${esc(A.title)}:</b> ${lines.length>1?"<br>":""}${lines.join("<br>")}</div>`;
+ }
+
+ function renderMenu(code,T){
+  setLang(code,T); navHTML(code,T,"menu");
+  document.title="Le's Cyclo · "+T.ui.title;
+  let tabs="",html="";
+  for(const part of MENU){
+   tabs+=`<a class="part" href="#${code}/${part.part}">${esc(T.ui[part.part])}</a>`;
+   html+=`<div class="parthead" id="p-${part.part}"><img src="icon-${part.part}.png" alt=""><h2>${esc(T.ui[part.part])}</h2></div>`;
+   for(const s of part.sections){
+    tabs+=`<a href="#${code}/${s.id}">${esc(T.sec[s.id])}</a>`;
+    html+=`<section id="s-${s.id}"><div class="sechead">${s.vn?`<span class="vn">${esc(s.vn)}</span>`:""}<h3>${esc(T.sec[s.id])}</h3>${s.size?`<span class="size">· ${esc(s.size)}</span>`:""}</div>`;
+    for(const it of s.items){
+     const name=it.nameKey?T.n[it.nameKey]:it.name;
+     const multi=priceHTML(it.p);
+     const tag=it.v?`<div><span class="tag">${esc(it.v==="v"?T.ui.vegan:T.ui.vegan_av)}</span></div>`:"";
+     const d=T.d[it.id];
+     html+=`<div class="item"><div class="row"><div class="name">${it.no?`<span class="no">${it.no}.</span>`:""}<bdi>${esc(name)}</bdi></div>${multi?"":`<div class="price">${esc(it.p)} €</div>`}</div>${multi||""}${d?`<div class="desc">${esc(d)}</div>`:""}${tag}${algHTML(it.id,T)}</div>`;
+    }
+    html+=`</section>`;
+   }
+  }
+  html+=`<div class="note">⚠️ ${esc(T.al.traces)} ${esc(T.ui.allergy)}</div><footer>Le's Cyclo · Potsdam</footer>`;
+  $("tabs").innerHTML=tabs; $("tabs").classList.remove("hide"); $("content").innerHTML=html;
+ }
+
+ function renderSights(code,T){
+  setLang(code,T); navHTML(code,T,"sights");
+  document.title="Le's Cyclo · "+T.sights.h;
+  const hl=code==="yue"?"zh-HK":code==="zh"?"zh-CN":code;
+  let html=`<h2 class="pagehead">${esc(T.sights.h)}</h2><p class="lead">${esc(T.sights.t)}</p>`;
+  SIGHTS.forEach((x,i)=>{
+   const [name,desc]=T.sights.items[x.id];
+   const url=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(ORIGIN)}&destination=${encodeURIComponent(x.dest)}&travelmode=${x.mode}&hl=${hl}`;
+   html+=`<div class="item sight"><div class="ic">${x.icon}</div><div><div class="name"><span class="rk">${i+1}.</span><bdi>${esc(name)}</bdi></div><div class="desc">${esc(desc)}</div><a class="btn" href="${url}" target="_blank" rel="noopener">📍 ${esc(T.sights.route)}</a></div></div>`;
+  });
+  html+=`<footer>Le's Cyclo · Lindenstraße 4 · Potsdam</footer>`;
+  $("tabs").classList.add("hide"); $("content").innerHTML=html;
+ }
+
+ function renderThanks(code,T){
+  setLang(code,T); navHTML(code,T,"thanks");
+  const t=T.thanks; document.title="Le's Cyclo · "+t.h;
+  let html=`<h2 class="pagehead">${esc(t.h)}</h2>
+  <div class="card"><h3>${esc(t.google_h)}</h3><div class="stars">★★★★★</div><p>${esc(t.google_t)}</p>
+  <a class="btn big" href="${REVIEW_URL}" target="_blank" rel="noopener">⭐ ${esc(t.google_btn)}</a></div>
+  <div class="card"><h3>${esc(t.tip_h)}</h3><p>${esc(t.tip_t)}</p>
+  <div class="tips"><div><span class="e">😐</span><span class="l">${esc(t.t0)}</span><b>0 %</b></div>
+  <div><span class="e">🙂</span><span class="l">${esc(t.t1)}</span><b>~5 %</b></div>
+  <div><span class="e">😊</span><span class="l">${esc(t.t2)}</span><b>~10 %</b></div></div></div>
+  <p class="bye">${esc(t.bye)} 💚</p><footer>Le's Cyclo · Potsdam</footer>`;
+  $("tabs").classList.add("hide"); $("content").innerHTML=html;
+ }
+
+ async function load(code){
+  if(!cache[code]){
+   const r=await fetch(`i18n/${code}.json`,{cache:"no-cache"});
+   cache[code]=await r.json();
+  }
+  return cache[code];
+ }
+
+ let shown=null;
+ async function route(){
+  const [code,anchor]=location.hash.slice(1).split("/");
+  if(!code||!byCode[code]){
+   shown=null; document.documentElement.lang="de"; document.documentElement.dir="ltr";
+   $("menu").style.display="none"; $("pick").style.display="block"; window.scrollTo(0,0); return;
+  }
+  const T=await load(code);
+  const page=anchor==="@sights"?"sights":anchor==="@thanks"?"thanks":"menu";
+  const key=code+"|"+page;
+  if(shown!==key){
+   (page==="sights"?renderSights:page==="thanks"?renderThanks:renderMenu)(code,T);
+   shown=key; window.scrollTo(0,0);
+  }
+  if(page==="menu"&&anchor){
+   const el=$("s-"+anchor)||$("p-"+anchor);
+   if(el){ const y=el.getBoundingClientRect().top+scrollY-document.querySelector(".top").offsetHeight-6; window.scrollTo({top:y,behavior:"smooth"}); }
+  }
+ }
+ $("langBtn").onclick=()=>{ location.hash=""; };
+ $("tabs").addEventListener("click",e=>{
+  const a=e.target.closest("a"); if(!a) return; e.preventDefault();
+  const anchor=a.getAttribute("href").split("/")[1];
+  const el=$("s-"+anchor)||$("p-"+anchor);
+  if(el) window.scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector(".top").offsetHeight-6,behavior:"smooth"});
+ });
+ renderPick();
+ window.addEventListener("hashchange",route);
+ route();
+})();
+</script>
+</body>
+</html>
