@@ -83,7 +83,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
  <header>
   <div class="brand" style="font-size:15px;color:var(--gold);letter-spacing:.2em">VIETNAMESE KITCHEN · POTSDAM</div>
   <h1 class="brand">Le's Cyclo</h1>
-  <div class="sub" id="pickSub">Choose your language · 选择语言 · Elige tu idioma · Choisissez votre langue</div>
+  <div class="sub" id="pickSub">Sprache wählen · Choose your language · 选择语言 · Elige tu idioma · Choisissez votre langue</div>
  </header>
  <div class="grid" id="grid"></div>
 </div>
@@ -118,8 +118,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
  function renderPick(){
   const g=guess();
-  const order=g&&g!=="de"?[byCode[g],...LANGS.filter(l=>l.code!==g)]:LANGS;
-  $("grid").innerHTML=order.map((l,i)=>`<a class="lang${i===0&&g&&g!=="de"?" sug":""}" href="#${l.code}" lang="${l.code==="yue"?"zh-HK":l.code}"${l.rtl?' dir="rtl"':""}>${esc(l.name)}<small>${esc(l.sub)}</small></a>`).join("");
+  const order=g?[byCode[g],...LANGS.filter(l=>l.code!==g)]:LANGS;
+  $("grid").innerHTML=order.map((l,i)=>`<a class="lang${i===0&&g?" sug":""}" href="#${l.code}" lang="${l.code==="yue"?"zh-HK":l.code}"${l.rtl?' dir="rtl"':""}>${esc(l.name)}<small>${esc(l.sub)}</small></a>`).join("");
  }
 
  function priceHTML(p){

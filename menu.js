@@ -82,6 +82,7 @@ window.MENU = [
 
 // Reihenfolge der Sprachauswahl (15 meistgesprochene Sprachen; Deutsch bewusst nicht, 12/2026)
 window.LANGS = [
+ {code:"de", name:"Deutsch", sub:"German"},
  {code:"en", name:"English", sub:"Englisch"},
  {code:"zh", name:"中文 · 普通话", sub:"Mandarin (简体)"},
  {code:"yue", name:"中文 · 粵語", sub:"Cantonese (繁體)"},
