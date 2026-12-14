@@ -104,6 +104,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
  const $=id=>document.getElementById(id);
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const byCode=Object.fromEntries(LANGS.map(l=>[l.code,l]));
+ // ?k = nur Speisekarte (Schaukasten-QR): ohne Potsdam- und Danke-Seite
+ const NUR_KARTE=new URLSearchParams(location.search).has("k");
+ if(NUR_KARTE) document.getElementById("pages").style.display="none";
 
  // Vorschlag anhand der Gerätesprache
  function guess(){
@@ -222,7 +225,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
    $("menu").style.display="none"; $("pick").style.display="block"; window.scrollTo(0,0); return;
   }
   const T=await load(code);
-  const page=anchor==="@sights"?"sights":anchor==="@thanks"?"thanks":"menu";
+  const page=NUR_KARTE?"menu":anchor==="@sights"?"sights":anchor==="@thanks"?"thanks":"menu";
   const key=code+"|"+page;
   if(shown!==key){
    (page==="sights"?renderSights:page==="thanks"?renderThanks:renderMenu)(code,T);
